@@ -1,0 +1,48 @@
+import fire
+
+
+class RagCLI():
+
+    def index(self, max_chunk_size: int = 2000):
+        """Ingest data/raw/ and build the index under data/processed/."""
+        pass
+
+    def search(self,
+               query: str,
+               k: int):
+        """Return the top-k sources for a single query."""
+        pass
+
+    def search_dataset(self,
+                       dataset_path: str,
+                       k: int,
+                       save_directory: str):
+        """Run search over a whole dataset and write a StudentSearchResults
+        JSON file"""
+        pass
+
+    def answer(self, query: str, k: int):
+        """Answer a single query using the retrieved context."""
+        pass
+
+    def answer_dataset(self,
+                       student_search_results_path: str,
+                       save_directory: str):
+        """Generate answers for a dataset, producing a 
+        StudentSearchResultsAndAnswer JSON file."""
+        pass
+
+    def evaluate(self,
+                 student_search_results_path: str,
+                 dataset_path: str):
+        """Report your own recall@k against a ground-truth dataset,
+        for your own testing."""
+        pass
+
+
+def main():
+    fire.Fire(RagCLI)
+
+
+if __name__ == "__main__":
+    main()
