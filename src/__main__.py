@@ -1,5 +1,5 @@
 import fire
-
+from indexing import Indexing
 
 class RagCLI():
 
@@ -28,7 +28,7 @@ class RagCLI():
     def answer_dataset(self,
                        student_search_results_path: str,
                        save_directory: str):
-        """Generate answers for a dataset, producing a 
+        """Generate answers for a dataset, producing a
         StudentSearchResultsAndAnswer JSON file."""
         pass
 
@@ -41,7 +41,9 @@ class RagCLI():
 
 
 def main():
-    fire.Fire(RagCLI)
+    # fire.Fire(RagCLI)
+    indexing_object = Indexing()
+    indexing_object.traversing_files("data/raw/vllm-0.10.1/docs")
 
 
 if __name__ == "__main__":
