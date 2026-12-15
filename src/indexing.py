@@ -24,9 +24,13 @@ class Indexing:
             print(file_path)
             content = file.read()
             code_tree = ast.parse(content)
-            # print(ast.dump(code_tree, indent=4))
-            for node in ast.walk(code_tree):
-                print(node)
+            code_str = ast.dump(code_tree, indent=4)
+            source_str = content.splitlines(True)
+            # for line in code_str.splitlines(True):
+            #     print(line)
+            # for node in ast.walk(code_tree):
+            #     if isinstance(node, ast.FunctionDef):
+            #         print(node.end_lineno)
 
     def markdowmn_indexing(self, file_path: Path):
         with open(file_path, "r", encoding="utf-8") as file:
