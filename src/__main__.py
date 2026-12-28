@@ -1,5 +1,7 @@
 import fire
+from chunking import Chunking
 from indexing import Indexing
+
 
 class RagCLI():
 
@@ -42,8 +44,17 @@ class RagCLI():
 
 def main():
     # fire.Fire(RagCLI)
-    indexing_object = Indexing()
-    indexing_object.traversing_files("data/raw/vllm-0.10.1/docs")
+    # indexing_object = Indexing()
+    # indexing_object.traversing_files("data/raw/vllm-0.10.1/docs")
+    # chunk = Chunking()
+    # chunks = chunk.traversing_files("data/raw/vllm-0.10.1/", 2000)
+    # print(chunks)
+    indexing = Indexing()
+    indexing.tokenize_text("LoRA allows efficient model adaptation.")
+    indexing.tokenize_text("max_model_len")
+    indexing.tokenize_text("torch.nn.Linear")
+    indexing.tokenize_text("generateTokens")
+    indexing.tokenize_text("myHTTPServer")
 
 
 if __name__ == "__main__":

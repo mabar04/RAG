@@ -1,37 +1,64 @@
-from pathlib import Path
-from errors import ParsingError
-import ast
+from rank_bm25 import BM25Okapi
+from models import ChunkModel
 
 
 class Indexing:
-    def traversing_files(self, repo_str: str):
-        data_repo = Path(repo_str)
-        prefix = "data/raw/vllm-0.10.1/"
-        if not data_repo.is_dir():
-            raise ParsingError("The path entered is not to a folder")
-        if not data_repo.is_relative_to(prefix):
-            raise ParsingError("Path prefix does not start with"
-                               "data/raw/vllm-0.10.1/")
-        for file in data_repo.rglob("*"):
-            if file.is_file():
-                if file.suffix == ".py":
-                    self.code_indexing(file)
-                elif file.suffix == ".md" or file.suffix == ".txt":
-                    self.markdowmn_indexing(file)
+    def tokenize_text(self, text: str):
+        tokenized_list = []
+        if not isinstance(text, str):
+            raise ValueError("Not a string")
+        texts = text.split()
+        print(texts)
+        for i, t in enumerate(texts):
+            if t.endswith((".", ",")):
+                t = t.removesuffix(".")
+                t = t.removesuffix(",")
+            if self.identify_camelcase(t):
+                tokenized_list += self.split_Camelcase(t)
+            elif self.identify_snakeCase(t):
+                tokenized_list += self.split_Snakecase(t)
+            else:
+                tokenized_list.append(t)
+        print(tokenized_list)
 
-    def code_indexing(self, file_path: Path):
-        with open(file_path, "r", encoding="utf-8") as file:
-            print(file_path)
-            content = file.read()
-            code_tree = ast.parse(content)
-            code_str = ast.dump(code_tree, indent=4)
-            source_str = content.splitlines(True)
-            # for line in code_str.splitlines(True):
-            #     print(line)
-            # for node in ast.walk(code_tree):
-            #     if isinstance(node, ast.FunctionDef):
-            #         print(node.end_lineno)
+    def identify_camelcase(self, text: str):
 
-    def markdowmn_indexing(self, file_path: Path):
-        with open(file_path, "r", encoding="utf-8") as file:
-            content = file.read()
+        for i, t in enumerate(text):
+            if t.isupper() and i < len(text) - 1 and text[i + 1].islower():
+                return True
+        return False
+
+    def split_Camelcase(self, text):
+        text_list = []
+        r = 0
+        for i, t in enumerate(text):
+            if t.isupper() and i < len(text) - 1 and text[i + 1].islower():
+                if r != i:
+                    text_list.append(text[r:i])
+                r = i
+        text_list.append(text[r:])
+        return text_list
+
+    def identify_snakeCase(self, text: str):
+        if "_" in text and text.count("_") == 1:
+            return True
+        return False
+
+    def split_Snakecase(self, text: str):
+        r = 0
+        text_list = []
+        for i, t in enumerate(text):
+            if t == "_":
+                text_list.append(text[r:i])
+                r = i + 1
+        text_list.append(text[r:])
+        return text_list
+
+    def tokenize_chunks(self, chunks: list[ChunkModel]):
+        pass
+
+    def build_index(self, tokenized_chunks: list[list[str]]):
+        pass
+
+    def save_index(self):
+        pass
